@@ -3,9 +3,11 @@ package user.user.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
 @Entity 
-@Table (name="userService")
+@Data 
+@Table (name="user")
 public class User {
 
     @Id 
