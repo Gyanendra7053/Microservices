@@ -1,4 +1,4 @@
-package user.user.Service;
+package user.user.service;
 
 import java.util.List;
 
@@ -14,9 +14,9 @@ public interface UserService {
 
     List<User> getAllUser();
 
-    // get Userby ID;
+    // get UserBy ID;
 
-    User getUserbyId(String userId);
+    User getUserById(String userId);
 
     // delete User
 
