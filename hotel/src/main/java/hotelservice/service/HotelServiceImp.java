@@ -1,12 +1,11 @@
 package hotelservice.service;
 
 import java.util.List;
-import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
 import hotelservice.entity.Hotel;
-import hotelservice.exception.ResourceoNotFoundException;
+import hotelservice.exception.ResourseNotFoundException;
 import hotelservice.repository.HotelRepository;
 import lombok.RequiredArgsConstructor;
 
@@ -19,8 +18,7 @@ public class HotelServiceImp implements HotelService {
     @Override
     public Hotel create(Hotel hotel) {
 
-        String hotelId = UUID.randomUUID().toString();
-        hotel.setId(hotelId);
+        hotel.setId(null);
         return hotelRepository.save(hotel);
 
     }
@@ -40,7 +38,7 @@ public class HotelServiceImp implements HotelService {
     @Override
     public Hotel getById(String id) {
         return hotelRepository.findById(id)
-                .orElseThrow(() -> new ResourceoNotFoundException("Hotel with given id is not found!"));
+                .orElseThrow(() -> new ResourseNotFoundException("Hotel with given id is not found!"));
     }
 
     @Override

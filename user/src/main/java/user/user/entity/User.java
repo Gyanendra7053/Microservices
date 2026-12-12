@@ -1,5 +1,7 @@
 package user.user.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -16,6 +18,8 @@ public class User {
     private String name;
     private String email;
     private String about;
+
+    private List<Rating> rating;
 
 
 
