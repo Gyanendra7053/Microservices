@@ -1,0 +1,50 @@
+package ratingservice.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import lombok.RequiredArgsConstructor;
+import ratingservice.entity.Rating;
+import ratingservice.service.RatingServiceImp;
+
+@RestController
+@RequestMapping("/rating")
+@RequiredArgsConstructor
+
+public class RatingController {
+
+    private final RatingServiceImp ratingServiceImp;
+
+    @PostMapping
+    public ResponseEntity<Rating> create(@RequestBody Rating rating) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ratingServiceImp.createRating(rating));
+
+    }
+
+    // getAll rating
+
+    @GetMapping
+    public ResponseEntity <List<Rating>> getAllRating(){
+        return ResponseEntity.ok(ratingServiceImp.getAllRatings());
+        
+    }
+
+    // get by hotelID;
+
+    @GetMapping("/{hotelId}")
+    public ResponseEntity getRatingByHotelId(String hotelId){
+        return ResponseEntity.ok(ratingServiceImp.getRatingByHotelIdl(hotelId));
+    }
+    @GetMapping("/{userId}")
+    public ResponseEntity getRatingByUserId(String userId){
+        return ResponseEntity.ok(ratingServiceImp.getRatingByUserId(userId));
+    }
+
+}
