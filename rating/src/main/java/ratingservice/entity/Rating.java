@@ -12,7 +12,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-
 public class Rating {
 
     @Id
@@ -21,6 +20,6 @@ public class Rating {
     private String userId;
     private String hotelId;
     private int rating;
-    private String remark;
+    private String feedback;
 
 }

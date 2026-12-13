@@ -15,7 +15,7 @@ import ratingservice.entity.Rating;
 import ratingservice.service.RatingServiceImp;
 
 @RestController
-@RequestMapping("/rating")
+@RequestMapping("/ratings")
 @RequiredArgsConstructor
 
 public class RatingController {
@@ -38,11 +38,11 @@ public class RatingController {
 
     // get by hotelID;
 
-    @GetMapping("/{hotelId}")
+    @GetMapping("hotels/{hotelId}")
     public ResponseEntity getRatingByHotelId(String hotelId){
         return ResponseEntity.ok(ratingServiceImp.getRatingByHotelIdl(hotelId));
     }
-    @GetMapping("/{userId}")
+    @GetMapping("users/{userId}")
     public ResponseEntity getRatingByUserId(String userId){
         return ResponseEntity.ok(ratingServiceImp.getRatingByUserId(userId));
     }
