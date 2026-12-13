@@ -2,6 +2,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "EurekaApplication",
+            "request": "launch",
+            "mainClass": "serviceresitory.eureka.EurekaApplication",
+            "projectName": "serviceresitory-eureka"
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-HotelApplication<hotel>",
             "request": "launch",
             "cwd": "${workspaceFolder}",
