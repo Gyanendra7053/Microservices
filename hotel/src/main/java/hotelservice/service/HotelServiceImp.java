@@ -2,6 +2,8 @@ package hotelservice.service;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import hotelservice.entity.Hotel;
@@ -20,12 +22,6 @@ public class HotelServiceImp implements HotelService {
 
         hotel.setId(null);
         return hotelRepository.save(hotel);
-
-    }
-
-    @Override
-    public void delete(String id) {
-        hotelRepository.deleteById(id);
 
     }
 
@@ -51,6 +47,19 @@ public class HotelServiceImp implements HotelService {
         existingHotel.setAbout(hotel.getAbout());
 
         return hotelRepository.save(existingHotel);
+
+    }
+
+    // Delted by id;
+    @Override
+    public ResponseEntity<String> delete(String id) {
+        if (!hotelRepository.existsById(id)) {
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body("Hotel_Not Found with this id");
+        }
+        hotelRepository.deleteById(id);
+        return ResponseEntity.ok("Hotel Deleted Successfully");
 
     }
 

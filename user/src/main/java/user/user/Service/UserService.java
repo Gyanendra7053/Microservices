@@ -3,6 +3,8 @@ package user.user.service
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
+
 import user.user.entity.User;
 
 public interface UserService {
@@ -17,14 +19,14 @@ public interface UserService {
 
     // get UserBy ID;
 
-    User getUserById(String userId);
+    ResponseEntity<String> getUserById(String userId);
 
     // delete User
 
-    User deleteUserById(String userId);
+    ResponseEntity<String> deleteUserById(String userId);
 
     // update User
 
-    User updateUserById(String userId, User user);
+    ResponseEntity<String> updateUserById(String userId, User user);
 
 }

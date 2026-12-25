@@ -1,0 +1,41 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "HotelApplication",
+            "request": "launch",
+            "mainClass": "hotelservice.HotelApplication",
+            "projectName": "hotelservice-hotel"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-EurekaApplication<serviceresitory-eureka>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "serviceresitory.eureka.EurekaApplication",
+            "projectName": "serviceresitory-eureka",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-UserApplication<user-user>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "user.user.UserApplication",
+            "projectName": "user-user",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-RatingApplication<rating-rating>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "ratingservice.RatingApplication",
+            "projectName": "rating-rating",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

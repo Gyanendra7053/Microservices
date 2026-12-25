@@ -2,6 +2,8 @@ package hotelservice.service;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
+
 import hotelservice.entity.Hotel;
 
 public interface HotelService {
@@ -20,7 +22,7 @@ public interface HotelService {
 
     // delete by id
 
-    void delete(String id);
+    ResponseEntity<String> delete(String id);
 
     // update
     Hotel updateHotel(String id, Hotel hotel);

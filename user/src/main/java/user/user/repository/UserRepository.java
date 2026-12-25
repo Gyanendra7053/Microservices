@@ -6,4 +6,6 @@ import user.user.entity.User;
 
 public interface UserRepository extends JpaRepository<User, String> {
 
+    
+
 }

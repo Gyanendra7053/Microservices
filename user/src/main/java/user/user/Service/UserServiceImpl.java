@@ -3,8 +3,11 @@ package user.user.service;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import jakarta.ws.rs.core.Response;
 import user.user.entity.User;
 import user.user.exceptions.ResourceNotFoundException;
 import user.user.repository.UserRepository;
@@ -31,26 +34,47 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User getUserById(String userId) {
-        return userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User id is not found"));
+    public ResponseEntity<String> getUserById(String userId) {
+        if (!userRepository.existsById(userId)) {
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND).body("User not Found");
+        }
+
+        userRepository.findById(userId);
+        return ResponseEntity.ok("User created Successfully");
+    };
+
+    @Override
+    public ResponseEntity<String> deleteUserById(String userId) {
+        if (!userRepository.existsById(userId)) {
+
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body("User not found with this id");
+
+        }
+        userRepository.deleteById(userId);
+        return ResponseEntity.ok("User deleted successfully");
+
     }
 
     @Override
-    public User deleteUserById(String userId) {
-        User user = getUserById(userId);
-        userRepository.delete(user);
-        return user;
-    }
+    
+    public ResponseEntity<String> updateUserById(String userId, User user) {
+        if (!userRepository.existsById(userId)) {
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body("User not Exist");
+        }
 
-    @Override
-    public User updateUserById(String userId, User user) {
-        User existingUser = getUserById(userId);
+    User existingUser = userRepository.findById(userId).get();
 
         existingUser.setName(user.getName());
         existingUser.setEmail(user.getEmail());
         existingUser.setAbout(user.getAbout());
 
-        return userRepository.save(existingUser);
+        userRepository.save(existingUser);
+        return ResponseEntity.ok("User updated successful");
+
     }
 }
