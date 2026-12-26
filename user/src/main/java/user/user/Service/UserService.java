@@ -19,7 +19,7 @@ public interface UserService {
 
     // get UserBy ID;
 
-    ResponseEntity<String> getUserById(String userId);
+    public User  getUserById(String userId);
 
     // delete User
 

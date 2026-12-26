@@ -40,12 +40,12 @@ public class UserController {
 
         User user = userService.getUserById(userId);
 
-        return ResponseEntity.g;
-
+        // fetch rating of the above user from rating  
+        return ResponseEntity.ok(user);
     }
 
     // get All user
-    @GetMapping 
+    @GetMapping
     public ResponseEntity<List<User>> getAllUser() {
         List<User> allUser = userService.getAllUser();
         return ResponseEntity.ok(allUser);
@@ -54,18 +54,16 @@ public class UserController {
     // Delete Userby id
 
     @DeleteMapping("/{userId}")
-    public ResponseEntity<User> deleteUser(@PathVariable String userId) {
-        User user = userService.deleteUserById(userId);
-        return ResponseEntity.ok(user);
+    public ResponseEntity<String> deleteUser(@PathVariable String userId) {
+        return userService.deleteUserById(userId);
 
     }
 
     // update user
     @PutMapping("/{userId}")
-    public ResponseEntity<User> updateUser(@PathVariable String userId, @RequestBody User user) {
+    public ResponseEntity<String> updateUser(@PathVariable String userId, @RequestBody User user) {
 
-        User updateUser = userService.updateUserById(userId, user);
-        return ResponseEntity.ok(updateUser);
+        return userService.updateUserById(userId, user);
 
     }
 }

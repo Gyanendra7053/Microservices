@@ -39,11 +39,15 @@ public class RatingController {
     // get by hotelID;
 
     @GetMapping("hotels/{hotelId}")
-    public ResponseEntity getRatingByHotelId(String hotelId){
+    public ResponseEntity<List<Rating>> getRatingByHotelId(String hotelId){
         return ResponseEntity.ok(ratingServiceImp.getRatingByHotelIdl(hotelId));
     }
+
+    
+
+    // get rating by user id;
     @GetMapping("users/{userId}")
-    public ResponseEntity getRatingByUserId(String userId){
+    public ResponseEntity<List<Rating>> getRatingByUserId(String userId){
         return ResponseEntity.ok(ratingServiceImp.getRatingByUserId(userId));
     }
 
